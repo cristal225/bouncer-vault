@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-/// Holds ETH. Free by day, limited by night. Not audited, testnet only.
+/// Holds BNB. Free by day, limited by night. Not audited, testnet only.
 contract BouncerVault {
     address public immutable owner;
     address public immutable friend;

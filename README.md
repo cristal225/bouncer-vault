@@ -2,9 +2,9 @@
 
 A bouncer for your crypto wallet. By day you send what you want. At night you get a limit, and only a friend you chose can sign you past it.
 
-Code decides. The AI only talks.
+Built for BNB Smart Chain (BSC). Code decides. The AI only talks.
 
-> **Not audited. Use it on a testnet, with test ETH only.**
+> **Not audited. Use it on the BSC testnet, with tBNB only.**
 
 ## Try it
 
@@ -16,6 +16,21 @@ cd bouncer-vault
 git clone --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
 forge test
 ```
+
+## Deploy to BSC testnet
+
+Chain ID 97. Get tBNB from the [faucet](https://www.bnbchain.org/en/testnet-faucet). `FRIEND` is your friend's address. The limit below is 0.01 tBNB, night is 21:00 to 05:00 UTC.
+
+```bash
+export BSC_TESTNET_RPC=https://data-seed-prebsc-1-s1.bnbchain.org:8545
+cast wallet import me --interactive
+forge create src/BouncerVault.sol:BouncerVault \
+  --rpc-url $BSC_TESTNET_RPC --account me --broadcast \
+  --value 0.05ether \
+  --constructor-args $FRIEND 10000000000000000 75600 18000
+```
+
+`ether` is only a unit name here. On BSC it means BNB.
 
 ## What is inside
 
